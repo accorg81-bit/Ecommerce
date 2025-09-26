@@ -41,22 +41,21 @@ export const updateCategory = async (
   id: string,
   data: CreateCategoryFormData
 ): Promise<CreateCategoryResponse> => {
-  return apiClient.postBase64<CreateCategoryResponse>(
+  return apiClient.post<CreateCategoryResponse, CreateCategoryFormData>(
     `/category/${id}/edit`,
-    "categoryUrl",
-    data.categoryUrl,
-    {
-      categoryName: data.categoryName,
-      categoryAltText: data.categoryAltText || null,
-    }
+    data
   );
 };
 
 // Delete a category by ID
 export const deleteCategory = async (
-  id: string
+  id: string,
+  payload: { voidRemarks: string }
 ): Promise<DeleteCategoryResponse> => {
-  return apiClient.delete<DeleteCategoryResponse>(`/category/${id}/delete`);
+  return apiClient.post<DeleteCategoryResponse, { voidRemarks: string }>(
+    `/category/${id}/delete`,
+    payload
+  );
 };
 
 export default apiClient;

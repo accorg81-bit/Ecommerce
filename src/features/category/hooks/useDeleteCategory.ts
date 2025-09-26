@@ -10,7 +10,9 @@ export const useDeleteCategory = () => {
     setLoading(true);
     setError(null);
     try {
-      const response = await deleteCategory(id);
+      const payload = { voidRemarks: "mistake" };
+
+      const response = await deleteCategory(id, payload);
       if (response.responseCode === "000") {
         toast.success(
           response.responseMessage || "Category deleted successfully"
