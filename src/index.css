@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+/* Target the calendar icon in WebKit browsers (Chrome, Safari) */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.3) brightness(0.5); 
+  opacity: 0.9; 
+}
+
+/* For Firefox (uses a different pseudo-element) */
+input[type="date"]::-moz-calendar-picker-indicator {
+  color: rgb(54, 54, 64); 
+}
+
