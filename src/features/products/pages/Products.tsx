@@ -1,20 +1,16 @@
-import React, { useState, useCallback, useRef } from "react";
-import ActionButton from "@shared/components/ui/ActionButton";
+import React, { useState, useCallback } from "react";
+import Button from "@shared/components/ui/Button";
 import ViewProduct from "@products/components/ViewProduct";
 import CreateProductForm from "@products/components/CreateProductForm";
 import EditProductForm from "@products/components/EditProductForm";
+import ProductTable from "@products/components/ProductTable";
 import { useProducts } from "@products/hooks/useProducts";
 import { useDeleteProduct } from "@products/hooks/useDeleteProduct";
 import type { Product } from "@products/types/types";
-import viewIcon from "@shared/assets/icons/InfoIcon.svg";
-import editIcon from "@shared/assets/icons/EditIcon.svg";
-import deleteIcon from "@shared/assets/icons/DeleteIcon.svg";
 import Modal from "@shared/components/layouts/Modal";
-import type { Column } from "@shared/types/types";
-import Table from "@shared/components/layouts/Table";
-import Button from "@shared/components/ui/Button";
-import _ from "lodash";
 import ConfirmationModal from "@shared/components/layouts/ConfirmationModal";
+import LoadingSpinner from "@shared/components/layouts/Loading";
+import NoDataMessage from "@shared/components/layouts/NoDataMessage";
 
 const Products: React.FC = () => {
   const baseUrl = import.meta.env.VITE_API_BASE_URL;
@@ -69,74 +65,6 @@ const Products: React.FC = () => {
     refetch();
   }, [refetch]);
 
-  const columns: Column<Product>[] = _.map(
-    [
-      {
-        key: "Url",
-        header: "Image",
-        render: (value: string | null, row: Product) => {
-          const errorHandled = useRef(false);
-
-          return value ? (
-            <div className="flex justify-center items-center">
-              <img
-                src={`${baseUrl}${value}`}
-                alt={row["Alt Text"] || "No Alt text"}
-                className="w-16 h-16 object-cover rounded-lg shadow-md"
-                onError={(e) => {
-                  const target = e.target as HTMLImageElement;
-                  if (!errorHandled.current) {
-                    target.src = "/placeholder-image.jpg";
-                    target.alt = "Image not available";
-                    errorHandled.current = true;
-                  }
-                }}
-              />
-            </div>
-          ) : (
-            row["Alt Text"] || "N/A"
-          );
-        },
-      },
-      { key: "Product", header: "Product Name" },
-      { key: "Category", header: "Category" },
-      {
-        key: "Price",
-        header: "Price",
-        render: (value: number) => `$${value.toFixed(2)}`,
-      },
-      { key: "Remaining Stock", header: "Stock" },
-      {
-        key: "actions",
-        header: "Actions",
-        render: (_: unknown, row: Product) => (
-          <div className="flex justify-center items-center space-x-2">
-            <ActionButton
-              iconSrc={viewIcon}
-              onClick={() => handleView(row)}
-              altText="View Product"
-              className="hover:bg-gray-100 rounded-full p-2 transition"
-            />
-            <ActionButton
-              iconSrc={editIcon}
-              onClick={() => handleEdit(row)}
-              altText="Edit Product"
-              className="hover:bg-gray-100 rounded-full p-2 transition"
-            />
-            <ActionButton
-              iconSrc={deleteIcon}
-              onClick={() => handleDelete(row)}
-              altText="Delete Product"
-              className="hover:bg-red-100 rounded-full p-2 transition"
-              disabled={deleteLoading}
-            />
-          </div>
-        ),
-      },
-    ],
-    (column) => column
-  );
-
   return (
     <div className="p-4 md:p-8">
       <div className="flex justify-between items-center mb-6">
@@ -147,9 +75,7 @@ const Products: React.FC = () => {
       </div>
 
       <div className="bg-white shadow-2xl rounded-2xl p-6">
-        {loading && (
-          <div className="text-center text-gray-600 text-lg">Loading...</div>
-        )}
+        {loading && <LoadingSpinner message="Fetching products..." />}
         {error && (
           <div className="text-center text-red-500 text-lg">{error}</div>
         )}
@@ -157,18 +83,17 @@ const Products: React.FC = () => {
           <div className="text-center text-red-500 text-lg">{deleteError}</div>
         )}
         {!loading && !error && products.length === 0 && (
-          <div className="text-center text-gray-500 text-lg">
-            No products found.
-          </div>
+          <NoDataMessage entity="products" />
         )}
         {!loading && !error && products.length > 0 && (
-          <div className="overflow-x-auto">
-            <Table
-              data={products}
-              columns={columns}
-              className="min-w-full divide-y divide-gray-200"
-            />
-          </div>
+          <ProductTable
+            products={products}
+            handleView={handleView}
+            handleEdit={handleEdit}
+            handleDelete={handleDelete}
+            deleteLoading={deleteLoading}
+            baseUrl={baseUrl}
+          />
         )}
       </div>
 

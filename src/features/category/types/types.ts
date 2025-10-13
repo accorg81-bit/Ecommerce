@@ -39,6 +39,11 @@ export interface DeleteCategoryResponse {
   responseMessage: string;
 }
 
+export interface ViewCategoryProps {
+  category: Category;
+}
+
+// COMPONENTS TYPE
 export interface CreateCategoryFormProps {
   onClose: () => void;
   onSuccess: () => void;
@@ -49,10 +54,6 @@ export interface EditCategoryFormProps {
   onClose: () => void;
   onSuccess: () => void;
   id: string;
-}
-
-export interface ViewCategoryProps {
-  category: Category;
 }
 
 export interface CategoryTableProps {

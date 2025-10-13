@@ -100,6 +100,15 @@ export interface EditVariantValueResponse {
   errors?: string[];
 }
 
+export interface ViewVariantTypeProps {
+  variantType: VariantTypeDetailResponse["data"];
+}
+
+export interface ViewVariantValueProps {
+  variantValue: VariantValueDetailResponse["data"];
+}
+
+// COMPONENTS TYPE
 export interface CreateVariantTypeFormProps {
   onClose: () => void;
   onSuccess: () => void;
@@ -131,12 +140,4 @@ export interface VariantTypeListProps {
 
 export interface VariantValueListProps {
   onRefetch: (refetch: () => void) => void;
-}
-
-export interface ViewVariantTypeProps {
-  variantType: VariantTypeDetailResponse["data"];
-}
-
-export interface ViewVariantValueProps {
-  variantValue: VariantValueDetailResponse["data"];
 }

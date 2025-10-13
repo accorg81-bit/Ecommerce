@@ -16,9 +16,7 @@ const EditCategoryForm: React.FC<EditCategoryFormProps> = ({
   id,
 }) => {
   const { editCategory, loading } = useEditCategory();
-  const [imageBase64, setImageBase64] = useState<string>(
-    category.categoryUrl || ""
-  );
+  const [imageBase64, setImageBase64] = useState<string>(category.categoryUrl);
 
   const {
     register,
@@ -51,7 +49,6 @@ const EditCategoryForm: React.FC<EditCategoryFormProps> = ({
   const onSubmit = async (data: CreateCategoryFormData) => {
     await editCategory(id, data, () => {
       reset();
-      setImageBase64("");
       onClose();
       onSuccess();
     });

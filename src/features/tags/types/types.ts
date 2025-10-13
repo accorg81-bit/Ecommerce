@@ -46,6 +46,11 @@ export interface DeleteTagResponse {
   errors?: string[];
 }
 
+export interface ViewTagProps {
+  tags: TagDetailResponse["data"];
+}
+
+// COMPONENTS TYPE
 export interface CreateTagFormProps {
   onClose: () => void;
   onSuccess: () => void;
@@ -58,6 +63,9 @@ export interface EditTagFormProps {
   id: string;
 }
 
-export interface ViewTagProps {
-  tags: TagDetailResponse["data"];
+export interface TagTableProps {
+  tags: Tag[];
+  handleView: (id: string) => void;
+  handleEdit: (id: string) => void;
+  handleDelete: (id: string) => void;
 }

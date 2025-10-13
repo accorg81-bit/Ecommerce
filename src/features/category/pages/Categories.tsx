@@ -11,6 +11,8 @@ import type { CreateCategoryFormData } from "@features/category/validation";
 import { useDeleteCategory } from "@features/category/hooks/useDeleteCategory";
 import ConfirmationModal from "@shared/components/layouts/ConfirmationModal";
 import CategoryTable from "@category/components/CategoryTable";
+import LoadingSpinner from "@shared/components/layouts/Loading";
+import NoDataMessage from "@shared/components/layouts/NoDataMessage";
 
 const Categories: React.FC = () => {
   const { categories, loading, error, refetch } = useCategories();
@@ -65,10 +67,10 @@ const Categories: React.FC = () => {
       </div>
 
       <div className="card w-full bg-white shadow-xl rounded-xl p-6">
-        {loading && <div className="text-center">Loading...</div>}
+        {loading && <LoadingSpinner message="Fetching categories..." />}
         {error && <div className="text-center text-red-500">{error}</div>}
         {!loading && !error && categories.length === 0 && (
-          <div className="text-center text-gray-600">No categories found.</div>
+          <NoDataMessage entity="categories" />
         )}
         {!loading && !error && categories.length > 0 && (
           <div className="overflow-x-auto">
@@ -101,7 +103,7 @@ const Categories: React.FC = () => {
         title="View Category"
       >
         {viewLoading ? (
-          <div className="text-center">Loading...</div>
+          <LoadingSpinner message="Loading category details..." />
         ) : (
           selectedCategory && <ViewCategory category={selectedCategory} />
         )}
@@ -114,7 +116,7 @@ const Categories: React.FC = () => {
         title="Edit Category"
       >
         {viewLoading ? (
-          <div className="text-center">Loading...</div>
+          <LoadingSpinner message="Loading category details..." />
         ) : (
           selectedCategory && (
             <EditCategoryForm
@@ -129,6 +131,7 @@ const Categories: React.FC = () => {
           )
         )}
       </Modal>
+
       {/* Delete Confirmation Modal */}
       <ConfirmationModal
         isOpen={isDeleteModalOpen}

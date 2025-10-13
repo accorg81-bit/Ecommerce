@@ -2,7 +2,7 @@ import React, { useRef } from "react";
 import type { ViewCategoryProps } from "@features/category/types/types";
 
 const ViewCategory: React.FC<ViewCategoryProps> = ({ category }) => {
-  const errorHandled = useRef(false); 
+  const errorHandled = useRef(false);
   const baseUrl = import.meta.env.VITE_API_BASE_URL;
 
   return (
@@ -51,15 +51,15 @@ const ViewCategory: React.FC<ViewCategoryProps> = ({ category }) => {
           </label>
           {category.Url ? (
             <img
-              src={`${baseUrl}${category.Url}`} 
+              src={`${baseUrl}${category.Url}`}
               alt={category["Alt Text"] || "Category Image"}
               className="w-40 h-40 object-cover rounded-lg border shadow-md mt-2"
               onError={(e) => {
                 const target = e.target as HTMLImageElement;
                 if (!errorHandled.current) {
-                  target.src = "/placeholder-image.jpg"; 
+                  target.src = "/placeholder-image.jpg";
                   target.alt = "Image not available";
-                  errorHandled.current = true; 
+                  errorHandled.current = true;
                 }
               }}
             />

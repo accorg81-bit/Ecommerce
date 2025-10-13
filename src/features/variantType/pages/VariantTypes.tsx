@@ -1,24 +1,24 @@
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useRef } from "react";
 import Modal from "@shared/components/layouts/Modal";
 import Tabs from "@shared/components/ui/Tabs";
 import Button from "@shared/components/ui/Button";
 import VariantTypeList from "@variantType/components/VariantTypeList";
 import VariantValueList from "@variantType/components/VariantValueList";
 import CreateVariantTypeForm from "@variantType/components/CreateVariantTypeForm";
-import CreateVariantValueForm from "@variantType/components/CreateVariantValueForm"; 
+import CreateVariantValueForm from "@variantType/components/CreateVariantValueForm";
 
 const VariantTypes: React.FC = () => {
   const [activeTab, setActiveTab] = useState("Variant Type");
   const [isCreateModalOpen, setCreateModalOpen] = useState(false);
-  const [refetchTypes, setRefetchTypes] = useState<(() => void) | null>(null);
-  const [refetchValues, setRefetchValues] = useState<(() => void) | null>(null);
+  const refetchTypesRef = useRef<(() => void) | null>(null);
+  const refetchValuesRef = useRef<(() => void) | null>(null);
 
   const handleSetRefetchTypes = useCallback((refetch: () => void) => {
-    setRefetchTypes(() => refetch);
+    refetchTypesRef.current = refetch;
   }, []);
 
   const handleSetRefetchValues = useCallback((refetch: () => void) => {
-    setRefetchValues(() => refetch);
+    refetchValuesRef.current = refetch;
   }, []);
 
   const tabs = [
@@ -69,8 +69,8 @@ const VariantTypes: React.FC = () => {
             onClose={() => setCreateModalOpen(false)}
             onSuccess={() => {
               setCreateModalOpen(false);
-              if (refetchTypes) {
-                refetchTypes();
+              if (refetchTypesRef.current) {
+                refetchTypesRef.current();
               }
             }}
           />
@@ -79,8 +79,8 @@ const VariantTypes: React.FC = () => {
             onClose={() => setCreateModalOpen(false)}
             onSuccess={() => {
               setCreateModalOpen(false);
-              if (refetchValues) {
-                refetchValues();
+              if (refetchValuesRef.current) {
+                refetchValuesRef.current();
               }
             }}
           />

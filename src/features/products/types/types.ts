@@ -63,6 +63,7 @@ export interface ProductDetailResponse {
   data: CreateProductData;
 }
 
+// COMPONENTS TYPE
 export interface CreateProductFormProps {
   onClose: () => void;
   onSuccess: () => void;
@@ -72,4 +73,13 @@ export interface EditProductFormProps {
   productId: string;
   onClose: () => void;
   onSuccess: () => void;
+}
+
+export interface ProductTableProps {
+  products: Product[];
+  handleView: (product: Product) => void;
+  handleEdit: (product: Product) => void;
+  handleDelete: (product: Product) => void;
+  deleteLoading: boolean;
+  baseUrl: string;
 }
